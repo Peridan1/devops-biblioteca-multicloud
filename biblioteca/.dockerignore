@@ -1,0 +1,14 @@
+.git
+.gitignore
+.gitattributes
+.idea
+.vscode
+target
+docs
+*.log
+README.md
+mvnw
+mvnw.cmd
+.mvn
+Dockerfile
+.dockerignore

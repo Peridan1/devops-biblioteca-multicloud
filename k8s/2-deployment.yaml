@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: biblioteca
+  labels:
+    app: biblioteca
+    tier: backend
+spec:
+  # ATENÇÃO ARQUITETURAL (Slide 11):
+  # A aplicação utiliza banco H2 em memória (jdbc:h2:mem:banco).
+  # Para evitar inconsistência de dados entre múltiplos processos isolados,
+  # é mandatório manter exatamente 1 réplica.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: biblioteca
+  template:
+    metadata:
+      labels:
+        app: biblioteca
+        tier: backend
+    spec:
+      containers:
+        - name: biblioteca
+          image: devperidan/biblioteca:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: API_SECURITY_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: biblioteca-secret
+                  key: jwt-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "384Mi"
+            limits:
+              cpu: "1"
+              memory: "768Mi"
+          readinessProbe:
+            httpGet:
+              path: /login
+              port: 8080
+            initialDelaySeconds: 25
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /login
+              port: 8080
+            initialDelaySeconds: 45
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3

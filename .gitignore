@@ -1,0 +1,30 @@
+# Compilação e artefatos de build Java/Maven
+**/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Arquivos de log
+*.log
+
+# Arquivos intermediários de documentação
+docs/relatorio.html
+
+# Rascunho interno de e-mail (não enviar ao repositório)
+EMAIL_ENTREGA.md
+
+# Configurações de IDEs e editores
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
